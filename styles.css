@@ -1272,3 +1272,43 @@
         padding: 0.54rem 0.78rem;
       }
     }
+
+    /* DoorDash order loading overlay */
+    .order-loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 248, 239, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .order-loading-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .order-loading-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #d4a574;
+      border-top-color: #bf4a17;
+      border-radius: 50%;
+      animation: order-spin 0.8s linear infinite;
+    }
+
+    @keyframes order-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .order-loading-text {
+      font-size: 1.05rem;
+      color: #7f6d5c;
+      font-weight: 500;
+    }

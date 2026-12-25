@@ -28,7 +28,39 @@
       }
 
       if (storefrontTrigger) {
-        storefrontTrigger.click();
+        // Show loading overlay
+        var loadingOverlay = document.getElementById('order-loading');
+        if (loadingOverlay) {
+          loadingOverlay.classList.add('is-visible');
+          loadingOverlay.setAttribute('aria-hidden', 'false');
+        }
+
+        // Click the DoorDash trigger
+        var result = storefrontTrigger.click();
+
+        // Hide loading overlay when DoorDash modal appears
+        // DoorDash creates a modal with specific classes after loading
+        var hideLoadingInterval = window.setInterval(function () {
+          var doorDashModal = document.querySelector('.dd-modal, [class*="modal"], [class*="order-popup"]');
+          var doorDashIframe = document.querySelector(".dd-iframe") || document.querySelector("[class*=storefront]") || document.querySelector("[class*=order-]");
+          if (doorDashModal || doorDashIframe) {
+            window.clearInterval(hideLoadingInterval);
+            if (loadingOverlay) {
+              loadingOverlay.classList.remove('is-visible');
+              loadingOverlay.setAttribute('aria-hidden', 'true');
+            }
+          }
+        }, 500);
+
+        // Fallback: hide after 8 seconds max
+        window.setTimeout(function () {
+          window.clearInterval(hideLoadingInterval);
+          if (loadingOverlay) {
+            loadingOverlay.classList.remove('is-visible');
+            loadingOverlay.setAttribute('aria-hidden', 'true');
+          }
+        }, 8000);
+
         return true;
       }
 
