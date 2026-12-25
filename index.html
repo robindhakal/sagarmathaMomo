@@ -13,6 +13,41 @@
   <meta name="twitter:title" content="Sagarmatha Momo" />
   <meta name="twitter:description" content="Handcrafted momos, curries, rice dishes, snacks, desserts, and drinks in Pflugerville." />
   <meta name="twitter:image" content="https://sagarmathamomo.com/assets/products/SadhekoMomo.jpeg" />
+
+  <!-- JSON-LD structured data for local business SEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Sagarmatha Momo",
+      "image": "https://sagarmathamomo.com/assets/products/compressed/sagarmathaMomoLogo-compressed.webp",
+      "url": "https://sagarmathamomo.com",
+      "telephone": "+1-512-554-8941",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "20205 FM 685 Suite 250",
+        "addressLocality": "Pflugerville",
+        "addressRegion": "TX",
+        "postalCode": "78660"
+      },
+      "servesCuisine": ["Momo (Dumplings)", "Nepalese", "Indian"],
+      "priceRange": "$$",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          "opens": "11:00",
+          "closes": "14:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          "opens": "17:00",
+          "closes": "21:00"
+        }
+      ]
+    }
+  </script>
   <style>
     :root {
       --saffron: #ea7618;
@@ -1175,26 +1210,60 @@
       .nav-inner {
         flex-direction: column;
         align-items: flex-start;
+        gap: 0.55rem;
+        padding: 0.55rem 0 0.65rem;
+      }
+
+      .brand {
+        gap: 0.65rem;
+      }
+
+      .brand img {
+        width: 76px;
+        height: 76px;
+        box-shadow: 0 10px 22px rgba(191, 74, 23, 0.18);
+      }
+
+      .brand-copy strong {
+        font-size: clamp(1.45rem, 7vw, 1.75rem);
+        line-height: 0.95;
+      }
+
+      .brand-copy span {
+        font-size: clamp(0.68rem, 3.1vw, 0.78rem);
+        letter-spacing: 0.2em;
+        line-height: 1.05;
       }
 
       .nav-links {
         width: 100%;
         justify-content: flex-start;
-        gap: 0.55rem;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.05rem;
+        scrollbar-width: none;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
       }
 
       .nav-links a {
-        font-size: 0.92rem;
+        flex: 0 0 auto;
+        font-size: 0.88rem;
+        line-height: 1;
       }
 
       .nav-links .nav-cta {
-        padding: 0.65rem 0.9rem;
+        padding: 0.58rem 0.9rem;
+        box-shadow: 0 8px 18px rgba(191, 74, 23, 0.16);
       }
 
       header,
       section,
       .menu-group {
-        scroll-margin-top: 13rem;
+        scroll-margin-top: 9rem;
       }
 
       .hero-inner {
@@ -1218,6 +1287,41 @@
         grid-template-columns: 1fr;
       }
 
+    }
+
+    @media (max-width: 420px) {
+      .nav-inner,
+      .hero-inner,
+      section,
+      footer {
+        width: min(100% - 1.35rem, 1180px);
+      }
+
+      .brand img {
+        width: 68px;
+        height: 68px;
+      }
+
+      .brand-copy strong {
+        font-size: clamp(1.32rem, 6.4vw, 1.55rem);
+      }
+
+      .brand-copy span {
+        font-size: 0.64rem;
+        letter-spacing: 0.18em;
+      }
+
+      .nav-links {
+        gap: 0.42rem;
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+
+      .nav-links .nav-cta {
+        padding: 0.54rem 0.78rem;
+      }
     }
   </style>
 </head>
