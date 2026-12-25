@@ -1,0 +1,10 @@
+# ── macOS ──
+.DS_Store
+
+# ── Python ──
+__pycache__/
+*.pyc
+
+# ── Everything local-only (scripts, source photos, tests, previews) ──
+# Nothing inside local/ should ever be deployed.
+local/
