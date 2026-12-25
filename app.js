@@ -279,4 +279,66 @@
         buttonText: triggerText,
         showModal: true,
       }
-    )
+    );
+
+    // PWA Install Banner
+    (function () {
+      var banner = document.getElementById('pwa-install-banner');
+      var installBtn = document.getElementById('pwa-install-btn');
+      var dismissBtn = document.getElementById('pwa-dismiss-btn');
+      var deferredPrompt = null;
+      var BANNER_KEY = 'sagarmatha-pwa-banner-dismissed';
+
+      // Check if already dismissed
+      if (localStorage.getItem(BANNER_KEY)) {
+        return;
+      }
+
+      // Listen for beforeinstallprompt event
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+
+        // Show the banner
+        if (banner) {
+          banner.classList.add('is-visible');
+          banner.setAttribute('aria-hidden', 'false');
+        }
+      });
+
+      // Handle install button click
+      if (installBtn) {
+        installBtn.addEventListener('click', function () {
+          if (!deferredPrompt) return;
+
+          // Show the install prompt
+          deferredPrompt.prompt();
+
+          // Wait for the user to respond
+          deferredPrompt.userChoice.then(function (choiceResult) {
+            if (choiceResult.outcome === 'accepted') {
+              console.log('User accepted the PWA install');
+            }
+            // Hide the banner
+            if (banner) {
+              banner.classList.remove('is-visible');
+              banner.setAttribute('aria-hidden', 'true');
+            }
+            // Store dismissal
+            localStorage.setItem(BANNER_KEY, 'true');
+            deferredPrompt = null;
+          });
+        });
+      }
+
+      // Handle dismiss button click
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', function () {
+          if (banner) {
+            banner.classList.remove('is-visible');
+            banner.setAttribute('aria-hidden', 'true');
+          }
+          localStorage.setItem(BANNER_KEY, 'true');
+        });
+      }
+    })();

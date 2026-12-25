@@ -1312,3 +1312,130 @@
       color: #7f6d5c;
       font-weight: 500;
     }
+
+    /* PWA Install Banner */
+    .pwa-install-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 2px solid #d4a574;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(100%);
+      transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease;
+    }
+
+    .pwa-install-banner.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .pwa-install-content {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pwa-install-icon {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff5e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pwa-install-icon img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .pwa-install-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .pwa-install-text strong {
+      font-size: 0.95rem;
+      color: #3d2c1e;
+    }
+
+    .pwa-install-text span {
+      font-size: 0.82rem;
+      color: #7f6d5c;
+    }
+
+    .pwa-install-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    #pwa-install-btn {
+      background: #bf4a17;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    #pwa-install-btn:hover {
+      background: #a33d12;
+    }
+
+    .pwa-dismiss-btn {
+      background: none;
+      border: none;
+      color: #7f6d5c;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+      line-height: 1;
+      transition: color 0.2s ease;
+    }
+
+    .pwa-dismiss-btn:hover {
+      color: #3d2c1e;
+    }
+
+    @media (max-width: 640px) {
+      .pwa-install-content {
+        flex-wrap: wrap;
+        padding: 0.875rem 1rem;
+      }
+
+      .pwa-install-text {
+        width: 100%;
+        order: 2;
+      }
+
+      .pwa-install-actions {
+        width: 100%;
+        order: 3;
+        justify-content: flex-end;
+      }
+
+      #pwa-install-btn {
+        flex: 1;
+        text-align: center;
+      }
+    }
