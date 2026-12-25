@@ -213,6 +213,24 @@
       startHeroSlider();
     });
 
+    // Keyboard navigation: Left/Right arrows, Home, End
+    heroSlider?.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        var newIndex = (activeHeroIndex - 1 + heroSlides.length) % heroSlides.length;
+        resetHeroSlider(newIndex);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        resetHeroSlider((activeHeroIndex + 1) % heroSlides.length);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        resetHeroSlider(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        resetHeroSlider(heroSlides.length - 1);
+      }
+    });
+
     setHeroSlide(0);
     startHeroSlider();
 
