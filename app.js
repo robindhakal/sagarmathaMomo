@@ -1,0 +1,232 @@
+    !function(e,t,r,n){var o,c,s;o=e.document,c=t.children[0],s=o.createElement("script"),e.StorefrontSDKObject="StorefrontSDK",e[e.StorefrontSDKObject]={executeCommand:function(t,r){e[e.StorefrontSDKObject].buffer.push([t,r])},buffer:[]},s.async=1,s.src="https://web-assets.cdn4dd.com/prod/storefront-sdk/latest/app.js",t.insertBefore(s,c)}(window,document.head);
+    var storefrontTrigger = null;
+    var triggerText = 'Order Pickup & Delivery';
+
+    function findStorefrontTrigger() {
+      var candidates = Array.from(document.querySelectorAll('button, a'));
+      return candidates.find(function (element) {
+        return element.id !== 'order-online-button' &&
+          element.textContent &&
+          element.textContent.trim() === triggerText;
+      }) || null;
+    }
+
+    function cacheAndHideStorefrontTrigger() {
+      storefrontTrigger = findStorefrontTrigger();
+      if (!storefrontTrigger) return;
+
+      storefrontTrigger.style.position = 'fixed';
+      storefrontTrigger.style.left = '-9999px';
+      storefrontTrigger.style.bottom = 'auto';
+      storefrontTrigger.style.opacity = '0';
+      storefrontTrigger.style.pointerEvents = 'none';
+    }
+
+    function openOrderModal() {
+      if (!storefrontTrigger) {
+        cacheAndHideStorefrontTrigger();
+      }
+
+      if (storefrontTrigger) {
+        storefrontTrigger.click();
+        return true;
+      }
+
+      return false;
+    }
+
+    var storefrontObserver = new MutationObserver(function () {
+      if (!storefrontTrigger) {
+        cacheAndHideStorefrontTrigger();
+      }
+    });
+
+    storefrontObserver.observe(document.body, { childList: true, subtree: true });
+
+    document.getElementById('home-link')?.addEventListener('click', function (event) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('order-online-button')?.addEventListener('click', function (event) {
+      event.preventDefault();
+      openOrderModal();
+    });
+
+    var orderPageParams = new URLSearchParams(window.location.search);
+    var shouldOpenOrderModal = orderPageParams.get('openOrder') === '1';
+
+    if (shouldOpenOrderModal) {
+      var orderModalAttempts = 0;
+      var orderModalInterval = window.setInterval(function () {
+        orderModalAttempts += 1;
+
+        if (openOrderModal() || orderModalAttempts >= 20) {
+          window.clearInterval(orderModalInterval);
+          if (window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+          }
+        }
+      }, 400);
+    }
+
+    function setupEmailForm(form) {
+      var formStatus = form.querySelector('.catering-form-status');
+      var formStatusIcon = formStatus ? formStatus.querySelector('.catering-form-status-icon') : null;
+      var formStatusTitle = formStatus ? formStatus.querySelector('strong') : null;
+      var formStatusMessage = formStatus ? formStatus.querySelector('span:not(.catering-form-status-icon)') : null;
+      var submitButton = form.querySelector('button[type="submit"]');
+      var defaultSubmitText = submitButton ? submitButton.textContent : '';
+
+      function setFormState(state, title, message) {
+        if (!formStatus) return;
+
+        form.classList.remove('is-submitting', 'is-success', 'is-error');
+        formStatus.classList.remove('is-visible', 'is-sending', 'is-success', 'is-error');
+
+        if (!state) {
+          if (formStatusTitle) formStatusTitle.textContent = '';
+          if (formStatusMessage) formStatusMessage.textContent = '';
+          if (formStatusIcon) formStatusIcon.textContent = '';
+          return;
+        }
+
+        var formStateClass = state === 'sending' ? 'is-submitting' : 'is-' + state;
+        var statusStateClass = state === 'sending' ? 'is-sending' : 'is-' + state;
+        var iconMap = {
+          sending: '...',
+          success: 'OK',
+          error: '!'
+        };
+
+        form.classList.add(formStateClass);
+        formStatus.classList.add('is-visible', statusStateClass);
+
+        if (formStatusIcon) formStatusIcon.textContent = iconMap[state] || '';
+        if (formStatusTitle) formStatusTitle.textContent = title || '';
+        if (formStatusMessage) formStatusMessage.textContent = message || '';
+      }
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        var endpoint = form.getAttribute('action') || '';
+        var successTitle = form.dataset.formTitle || 'Quote request sent';
+        var successMessage = form.dataset.formSuccess || 'Thank you! We received your catering quote request and sent a confirmation email.';
+        var errorMessage = form.dataset.formError || 'Something went wrong. Please call us directly for catering.';
+
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = 'Sending...';
+        }
+
+        setFormState(
+          'sending',
+          'Sending your request',
+          'We are submitting your request now.'
+        );
+
+        try {
+          var response = await fetch(endpoint, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: {
+              'Accept': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            form.reset();
+            setFormState('success', successTitle, successMessage);
+            form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
+          }
+
+          setFormState('error', 'Request not sent', errorMessage);
+        } catch (error) {
+          setFormState('error', 'Request not sent', errorMessage);
+        } finally {
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = defaultSubmitText;
+          }
+        }
+      });
+    }
+
+    document.querySelectorAll('.catering-form').forEach(setupEmailForm);
+
+    var heroSlider = document.getElementById('hero-slider');
+    var heroSlides = heroSlider ? Array.from(heroSlider.querySelectorAll('.hero-slide')) : [];
+    var heroControls = heroSlider
+      ? Array.from(heroSlider.querySelectorAll('.hero-slider-controls .hero-dot'))
+      : [];
+    var activeHeroIndex = 0;
+    var heroInterval = null;
+
+    function setHeroSlide(index) {
+      heroSlides.forEach(function (slide, slideIndex) {
+        slide.classList.toggle('is-active', slideIndex === index);
+      });
+
+      heroControls.forEach(function (dot, dotIndex) {
+        dot.classList.toggle('is-active', dotIndex === index);
+        dot.setAttribute('aria-pressed', dotIndex === index ? 'true' : 'false');
+      });
+
+      activeHeroIndex = index;
+    }
+
+    function advanceHeroSlide() {
+      if (!heroSlides.length) return;
+      setHeroSlide((activeHeroIndex + 1) % heroSlides.length);
+    }
+
+    function startHeroSlider() {
+      if (heroInterval || heroSlides.length < 2) return;
+      heroInterval = window.setInterval(advanceHeroSlide, 3000);
+    }
+
+    function resetHeroSlider(index) {
+      if (heroInterval) {
+        window.clearInterval(heroInterval);
+        heroInterval = null;
+      }
+      setHeroSlide(index);
+      startHeroSlider();
+    }
+
+    heroControls.forEach(function (dot, index) {
+      dot.addEventListener('click', function () {
+        resetHeroSlider(index);
+      });
+    });
+
+    heroSlider?.addEventListener('mouseenter', function () {
+      if (heroInterval) {
+        window.clearInterval(heroInterval);
+        heroInterval = null;
+      }
+    });
+
+    heroSlider?.addEventListener('mouseleave', function () {
+      startHeroSlider();
+    });
+
+    setHeroSlide(0);
+    startHeroSlider();
+
+    StorefrontSDK.executeCommand('renderFloatingButton',
+      {
+        businessId: 18291929,
+        businessSlug: 'SagarmathaMomo',
+        floatingBar: true,
+        position: 'bottom',
+        buttonAlignment: 'center',
+        backgroundColor: 'transparent',
+        buttonBackgroundColor: '#bf4a17',
+        borderColor: 'transparent',
+        buttonText: triggerText,
+        showModal: true,
+      }
+    )
