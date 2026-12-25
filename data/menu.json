@@ -1,0 +1,263 @@
+{
+  "categories": [
+    {
+      "id": "snacks",
+      "title": "Appetizers / Snacks",
+      "description": "A burst full of flavor with every bite, these appetizer sized portions deliver some of the lightest options.",
+      "items": [
+        {
+          "name": "Samosas",
+          "description": "Crispy pastries filled with seasoned potatoes, peas, and warm Himalayan spices.",
+          "image": "assets/products/Samosas.jpeg",
+          "alt": "Samosas",
+          "tags": ["vegan"]
+        },
+        {
+          "name": "Mixed Vegetable Pakoras",
+          "description": "Crispy mixed vegetable fritters seasoned with Himalayan spices and served with house chutneys.",
+          "image": "assets/products/compressed/Veg_Pakoras-compressed.webp",
+          "alt": "Mixed vegetable pakoras",
+          "tags": ["vegan"]
+        },
+        {
+          "name": "Chicken 65",
+          "description": "Crispy chicken tossed with chili, herbs, and bold house spices for a flavorful bite.",
+          "image": "assets/products/Chicken65.jpeg",
+          "alt": "Chicken 65",
+          "tags": []
+        },
+        {
+          "name": "Gobi Manchurian",
+          "description": "Crispy cauliflower tossed in a savory-spicy house sauce with fresh herbs and aromatics.",
+          "image": "assets/products/GobiManchurian.jpeg",
+          "alt": "Gobi manchurian",
+          "tags": ["vegan"]
+        },
+        {
+          "name": "Chicken Chilly",
+          "description": "Tender boneless chicken tossed with onions, peppers, jalapeno, and bold house chili sauce.",
+          "image": "assets/products/ChickenChilly.jpeg",
+          "alt": "Chicken chilly",
+          "tags": []
+        },
+        {
+          "name": "Paneer Chilly",
+          "description": "Crispy paneer cheese cubes tossed with onions, peppers, jalapeno, and our savory house chili sauce.",
+          "image": "assets/products/PaneerChilly.jpeg",
+          "alt": "Paneer chilly",
+          "tags": ["vegetarian"]
+        }
+      ]
+    },
+    {
+      "id": "momos",
+      "title": "Momos",
+      "description": "A variety of choices, from our steamed to our bhaktapur jhol, come in your preferred spice level.",
+      "items": [
+        {
+          "name": "Steamed Momo",
+          "description": "Soft steamed dumplings filled with chicken or vegetables, enhanced with Himalayan spices and served warm with our tomato-based house dipping sauce.",
+          "image": "assets/products/compressed/Steamed_Momo-menu-compressed.webp",
+          "alt": "Steamed momo",
+          "tags": []
+        },
+        {
+          "name": "Fried Momo",
+          "description": "Crispy fried dumplings filled with chicken or vegetables, enhanced with Himalayan spices and served with our tomato-based house dipping sauce.",
+          "image": "assets/products/compressed/Fried_Momo-compressed.webp",
+          "alt": "Fried momo",
+          "tags": []
+        },
+        {
+          "name": "Sadheko Momo",
+          "description": "Steamed momos tossed with fresh herbs, green onions, ginger, and our house tomato-based sauce.",
+          "image": "assets/products/SadhekoMomo.jpeg",
+          "alt": "Sadheko momo",
+          "tags": []
+        },
+        {
+          "name": "Crispy Saucy Momo",
+          "description": "Crispy fried momos glazed in our sweet and savory tomato-based sauce, available mild, medium, or spicy.",
+          "image": "assets/products/compressed/Crispy_Saucy_Momo-compressed.webp",
+          "alt": "Crispy saucy momo",
+          "tags": []
+        },
+        {
+          "name": "Bhaktapur Jhol Momo",
+          "description": "Steamed momos served in a cold, tangy, tomato-based, soybean and sesame enhanced jhol with fresh herbs and Himalayan spices. Perfect chill for warm Texas weather.",
+          "image": "assets/products/compressed/Bhaktaput_Jhol_Momo-compressed.webp",
+          "alt": "Bhaktapur jhol momo",
+          "tags": []
+        },
+        {
+          "name": "Chilly Momo",
+          "description": "Golden-fried momos tossed in our signature house chili glaze with fresh onions, sweet bell peppers, and jalapeno - crunchy, sweet, and little spice in every bite.",
+          "image": "assets/products/ChillyMomo.jpeg",
+          "alt": "Chilly momo",
+          "tags": []
+        },
+        {
+          "name": "Tato Jhol Momo",
+          "description": "Steamed momos served in a warm, rich, savory tomato jhol (soup) with fresh herbs and Himalayan spices - comforting, aromatic, and soothing.",
+          "image": "assets/products/TatoJholMomo.jpeg",
+          "alt": "Tato jhol momo",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "curries",
+      "title": "Curry",
+      "description": "Our curries were especially selected to provide both chicken and vegetable options. <strong>All curries are served with rice.</strong>",
+      "items": [
+        {
+          "name": "Boneless Chicken Curry",
+          "description": "Tender boneless chicken simmered in a rich onion-tomato gravy with fresh ginger, garlic, and Himalayan spices, finished with fresh cilantro.",
+          "image": "assets/products/ChickenCurry.jpeg",
+          "alt": "Boneless chicken curry",
+          "tags": ["gf"]
+        },
+        {
+          "name": "Chicken Shahi Korma",
+          "description": "Boneless chicken simmered in a rich, mild cashew cream sauce with aromatic spices.",
+          "image": "assets/products/ChickenShahiKorma.jpeg",
+          "alt": "Chicken shahi korma",
+          "tags": ["gf"]
+        },
+        {
+          "name": "Aloo Bodi Tama",
+          "description": "Bamboo shoots, black-eyed peas, and potatoes cooked in a traditional Nepali style curry with little tangy and savory Himalayan flavor.",
+          "image": "assets/products/AlooBodiTama.jpeg",
+          "alt": "Aloo bodi tama",
+          "tags": ["vegan", "gf"]
+        },
+        {
+          "name": "Aloo Cauli",
+          "description": "Cauliflower and potatoes cooked in a homestyle curry with fresh herbs and Himalayan spices.",
+          "image": "assets/products/AlooCauli.jpeg",
+          "alt": "Aloo cauli",
+          "tags": ["vegan", "gf"]
+        }
+      ]
+    },
+    {
+      "id": "rice-noodles",
+      "title": "Rice and Noodles",
+      "description": "Simple dishes with a lot of flavor are words to explain how rich in seasoniing our rice and even noodles compare. Too good to share!",
+      "items": [
+        {
+          "name": "Chicken Biryani",
+          "description": "Fragrant basmati layered with tender chicken, herbs, and Himalayan spices - cardamom, cloves, cinnamon, cumin, fennel, turmeric and saffron for a spice-packed, aromatic finish.",
+          "image": "assets/products/compressed/Biryani-menu-compressed.webp",
+          "alt": "Chicken biryani",
+          "tags": ["gf"]
+        },
+        {
+          "name": "Fried Rice",
+          "description": "Stir-fried rice with fresh vegetables, caramelized green onions, and savory house seasoning - add chicken, egg, and/or shrimp to your liking.",
+          "image": "assets/products/compressed/FriedRice-menu-compressed.webp",
+          "alt": "Fried rice",
+          "tags": ["vegan"]
+        },
+        {
+          "name": "Chowmein",
+          "description": "Stir-fried noodles tossed with fresh vegetables and savory house seasoning for a classic street-style favorite - add chicken, egg, and/or shrimp to your liking.",
+          "image": "assets/products/compressed/Chowmein-menu-compressed.webp",
+          "alt": "Chowmein",
+          "tags": ["vegan"]
+        }
+      ]
+    },
+    {
+      "id": "dessert",
+      "title": "Dessert",
+      "description": "In for a sweet treat, light and tasty, our desserts come from those traditionally served.",
+      "items": [
+        {
+          "name": "Kheer",
+          "description": "Traditional rice pudding slowly cooked with milk for a creamy, lightly sweet finish.",
+          "image": "assets/products/Kheer.jpeg",
+          "alt": "Kheer",
+          "tags": []
+        },
+        {
+          "name": "Lal Mohan",
+          "description": "Soft milk-based dumplings soaked in sweet syrup for a rich, indulgent dessert.",
+          "image": "assets/products/LalMohan.jpeg",
+          "alt": "Lal mohan",
+          "tags": []
+        },
+        {
+          "name": "Rasmalai",
+          "description": "Tender cheese dumplings soaked in sweetened milk for a light, creamy finish.",
+          "image": "assets/products/Rasmalai.jpeg",
+          "alt": "Rasmalai",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "sides",
+      "title": "Bread & Sides",
+      "description": "Breads and add-ons keep coming with some of our easiest pairings. Our radish pickle is available in large sizes as well.",
+      "items": [
+        {
+          "name": "Special Paratha",
+          "description": "Flaky layered flatbread that pairs perfectly with curries and savory dishes.",
+          "image": "assets/products/SpecialParatha.jpeg",
+          "alt": "Special paratha",
+          "tags": []
+        },
+        {
+          "name": "Basmati Rice",
+          "description": "Steamed basmati rice with a soft, fluffy texture that pairs well with rich dishes.",
+          "image": "assets/products/BasmatiRice.jpeg",
+          "alt": "Basmati rice",
+          "tags": []
+        },
+        {
+          "name": "Radish Pickle",
+          "description": "Tangy radish pickle that adds a bright, bold kick to rich savory dishes.",
+          "image": "assets/products/RadishPickel.jpeg",
+          "alt": "Radish pickle",
+          "tags": []
+        },
+        {
+          "name": "Raita",
+          "description": "Cool yogurt sauce infused with herbs and Himalayan spices - a smooth, refreshing balance to spicy dishes.",
+          "image": "assets/products/Raita.jpeg",
+          "alt": "Raita",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "title": "Drinks",
+      "description": "To help calm the savory tastes, we offer an in-house made mango lassi. Try today!",
+      "items": [
+        {
+          "name": "Mango Lassi",
+          "description": "A smooth and creamy mango yogurt drink with a sweet, refreshing finish.",
+          "image": "assets/products/compressed/MangoLassi-menu-compressed.webp",
+          "alt": "Mango lassi",
+          "tags": []
+        },
+        {
+          "name": "Soda",
+          "description": "Chilled soda options like Coke or Dr. Pepper, for a simple, refreshing drink.",
+          "image": "assets/products/compressed/Soda-compressed.webp",
+          "alt": "Soda",
+          "tags": []
+        },
+        {
+          "name": "Bottled Water",
+          "description": "Simple bottled water for easy refreshment with any meal.",
+          "image": "assets/products/compressed/water-compressed.webp",
+          "alt": "Bottled water",
+          "tags": []
+        }
+      ]
+    }
+  ]
+}
